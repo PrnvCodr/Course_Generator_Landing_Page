@@ -7,6 +7,15 @@ const title = document.getElementById('tech-wordmark');
 const launch = document.getElementById('launch-control');
 const destination = launch.querySelector('a').href;
 
+function launchAfterConfirmation() {
+  // Give the success state time to paint before starting the navigation delay.
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => window.location.assign(destination), 1000);
+    });
+  });
+}
+
 createRoot(title).render(
   <TechText
     text="TEXT TO LEARN"
@@ -32,7 +41,7 @@ createRoot(launch).render(
     width={252}
     height={58}
     radius={29}
-    holdMs={1400}
-    onDone={() => window.setTimeout(() => window.location.assign(destination), 750)}
+    holdMs={1800}
+    onDone={launchAfterConfirmation}
   />
 );
