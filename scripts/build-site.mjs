@@ -4,6 +4,7 @@ const outputDirectory = new URL('../dist/', import.meta.url);
 const files = [
   'index.html',
   'contact.html',
+  'palette.css',
   'atom-solid-full.svg',
   'favicon.png',
   'bg_video.mp4',

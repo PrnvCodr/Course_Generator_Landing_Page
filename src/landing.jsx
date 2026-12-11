@@ -6,6 +6,11 @@ import './landing.css';
 const title = document.getElementById('tech-wordmark');
 const launch = document.getElementById('launch-control');
 const destination = launch.querySelector('a').href;
+const palette = getComputedStyle(document.documentElement);
+
+function siteColor(name) {
+  return palette.getPropertyValue(`--site-${name}`).trim();
+}
 
 function launchAfterConfirmation() {
   // Give the success state time to paint before starting the navigation delay.
@@ -22,8 +27,8 @@ createRoot(title).render(
     fontFamily="Inter, system-ui, sans-serif"
     fontSize={64}
     fontWeight={800}
-    color="#FFF4EA"
-    accentColor="#FF8A4D"
+    color={siteColor('text')}
+    accentColor={siteColor('accent-mid')}
     reveal="letter"
     draggable={false}
     intro="none"
@@ -35,9 +40,9 @@ createRoot(launch).render(
     className="launch-slider"
     label="Slide to launch"
     doneLabel="Started"
-    trackColor="#2E1912"
-    handleColor="#FF8A48"
-    successColor="#22C55E"
+    trackColor={siteColor('accent-subtle')}
+    handleColor={siteColor('accent')}
+    successColor={siteColor('confirmation')}
     width={252}
     height={58}
     radius={29}

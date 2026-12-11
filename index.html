@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="atom-solid-full.svg">
     <link rel="apple-touch-icon" href="atom-solid-full.svg">
+    <link rel="stylesheet" href="./palette.css">
     <title>Text To Learn</title>
     <link rel="stylesheet" href="./assets/landing.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,19 +20,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        chariot: {
-                            bg: '#0B0B0A',
-                            bgLight: '#0F0F0E',
-                            orange: '#E25814',
-                            orangeVibrant: '#FF5714',
-                            lime: '#C4FF00',
-                            terracotta: '#8A3E16',
-                            subtext: '#827E77',
-                            pillBg: '#231D16',
-                            pillText: '#A3998B',
-                        }
                     }
                 }
             }
@@ -58,13 +46,13 @@
             inset: 0;
             z-index: -1;
             background:
-                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(11, 11, 10, 0.45) 0%, rgba(11, 11, 10, 0.82) 100%),
-                linear-gradient(180deg, rgba(11, 11, 10, 0.3) 0%, rgba(11, 11, 10, 0.75) 100%);
+                radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--site-background) 45%, transparent) 0%, color-mix(in srgb, var(--site-background) 82%, transparent) 100%),
+                linear-gradient(180deg, color-mix(in srgb, var(--site-background) 30%, transparent) 0%, color-mix(in srgb, var(--site-background) 75%, transparent) 100%);
             pointer-events: none;
         }
 
         body {
-            background-color: #000000;
+            background-color: var(--site-background);
             font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
         }
@@ -77,7 +65,7 @@
             transform: translateX(-50%);
             width: 900px;
             height: 500px;
-            background: radial-gradient(ellipse at center, rgba(255, 87, 20, 0.16) 0%, rgba(251, 146, 60, 0.07) 35%, transparent 70%);
+            background: radial-gradient(ellipse at center, color-mix(in srgb, var(--site-accent) 16%, transparent) 0%, color-mix(in srgb, var(--site-accent-mid) 7%, transparent) 35%, transparent 70%);
             pointer-events: none;
             z-index: 1;
             filter: blur(70px);
@@ -98,7 +86,7 @@
 
         /* Gradient text */
         .gradient-action {
-            background: linear-gradient(90deg, #FED7AA 0%, #FB923C 45%, #FF5714 80%, #FFFFFF 100%);
+            background: linear-gradient(90deg, var(--site-text) 0%, var(--site-accent-mid) 45%, var(--site-accent) 80%, #FFFFFF 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -116,14 +104,14 @@
 
         /* Glass nav */
         .glass-nav {
-            background: rgba(9, 9, 11, 0.85);
+            background: color-mix(in srgb, var(--site-surface) 85%, transparent);
             backdrop-filter: blur(20px) saturate(150%);
             -webkit-backdrop-filter: blur(20px) saturate(150%);
-            border: 1px solid rgba(255, 87, 20, 0.25);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 25%, transparent);
             box-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.08) inset,
                 0 20px 40px rgba(0, 0, 0, 0.7),
-                0 0 0 1px rgba(255, 87, 20, 0.1);
+                0 0 0 1px color-mix(in srgb, var(--site-accent) 10%, transparent);
         }
 
         /* Glass input container */
@@ -135,105 +123,105 @@
             box-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.03) inset,
                 0 20px 50px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(138, 62, 22, 0.1);
+                0 0 0 1px color-mix(in srgb, var(--site-accent-deep) 10%, transparent);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-input-wrap:hover {
-            border-color: rgba(226, 88, 20, 0.18);
+            border-color: color-mix(in srgb, var(--site-accent-mid) 18%, transparent);
             box-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.04) inset,
                 0 25px 60px rgba(0, 0, 0, 0.4),
-                0 0 24px rgba(255, 87, 20, 0.06);
+                0 0 24px color-mix(in srgb, var(--site-accent) 6%, transparent);
         }
 
         .glass-input-wrap:focus-within {
-            border-color: rgba(226, 88, 20, 0.28);
+            border-color: color-mix(in srgb, var(--site-accent-mid) 28%, transparent);
             box-shadow:
                 0 1px 0 rgba(255, 255, 255, 0.05) inset,
                 0 30px 70px rgba(0, 0, 0, 0.5),
-                0 0 32px rgba(255, 87, 20, 0.1);
+                0 0 32px color-mix(in srgb, var(--site-accent) 10%, transparent);
         }
 
         /* Input field */
         .glass-input {
             background: transparent;
-            color: #A3998B;
-            caret-color: #FF5714;
+            color: var(--site-muted);
+            caret-color: var(--site-accent);
             border: none;
             outline: none;
         }
 
         .glass-input::placeholder {
-            color: rgba(163, 153, 139, 0.4);
+            color: color-mix(in srgb, var(--site-muted) 40%, transparent);
         }
 
         .glass-input:focus {
-            color: #E8E4DF;
+            color: var(--site-text);
         }
 
         /* Submit button */
-        .btn-terracotta {
-            background-color: #8A3E16;
-            color: #F5EDE6;
+        .btn-accent {
+            background-color: var(--site-button);
+            color: var(--site-text);
             font-weight: 600;
             letter-spacing: -0.01em;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow:
-                0 4px 12px rgba(138, 62, 22, 0.3),
+                0 4px 12px color-mix(in srgb, var(--site-accent-deep) 30%, transparent),
                 0 1px 0 rgba(255, 255, 255, 0.08) inset;
             cursor: pointer;
         }
 
-        .btn-terracotta:hover {
-            background-color: #A04820;
+        .btn-accent:hover {
+            background-color: var(--site-button-hover);
             transform: translateY(-1px);
             box-shadow:
-                0 8px 24px rgba(138, 62, 22, 0.4),
+                0 8px 24px color-mix(in srgb, var(--site-accent-deep) 40%, transparent),
                 0 1px 0 rgba(255, 255, 255, 0.1) inset;
         }
 
-        .btn-terracotta:active {
+        .btn-accent:active {
             transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(138, 62, 22, 0.25);
+            box-shadow: 0 2px 8px color-mix(in srgb, var(--site-accent-deep) 25%, transparent);
         }
 
         /* Badge pills */
-        .badge-orange {
-            background: rgba(255, 87, 20, 0.16);
-            border: 1px solid rgba(255, 87, 20, 0.45);
-            color: #FB923C;
+        .badge-accent {
+            background: color-mix(in srgb, var(--site-accent) 16%, transparent);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+            color: var(--site-accent-mid);
         }
 
         .badge-green {
-            background: rgba(52, 211, 153, 0.1);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-            color: #6EE7B7;
+            background: color-mix(in srgb, var(--site-success) 10%, transparent);
+            border: 1px solid color-mix(in srgb, var(--site-success) 30%, transparent);
+            color: var(--site-success);
         }
 
         /* Stat badge */
         .badge-stat {
-            background: rgba(9, 9, 11, 0.84);
+            background: color-mix(in srgb, var(--site-surface) 84%, transparent);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 87, 20, 0.28);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 28%, transparent);
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
         }
 
         /* Try tags */
         .tag-earth {
-            background: rgba(18, 12, 10, 0.88);
+            background: color-mix(in srgb, var(--site-card) 88%, transparent);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            color: #F4F4F5;
-            border: 1px solid rgba(255, 87, 20, 0.28);
+            color: var(--site-text);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 28%, transparent);
             transition: all 0.25s ease;
             cursor: pointer;
         }
 
         .tag-earth:hover {
-            background: rgba(255, 87, 20, 0.28);
-            border-color: rgba(253, 186, 116, 0.6);
+            background: color-mix(in srgb, var(--site-accent) 28%, transparent);
+            border-color: color-mix(in srgb, var(--site-accent) 60%, transparent);
             color: #FFFFFF;
             transform: translateY(-1px);
         }
@@ -244,16 +232,16 @@
 
         /* Footer */
         .glass-footer {
-            background: rgba(9, 9, 11, 0.85);
+            background: color-mix(in srgb, var(--site-surface) 85%, transparent);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 87, 20, 0.22);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 22%, transparent);
             box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6);
         }
 
         /* Nav links */
         .nav-link {
-            color: #E4E4E7;
+            color: var(--site-secondary);
             transition: all 0.2s ease;
             position: relative;
             text-decoration: none;
@@ -264,18 +252,18 @@
         }
 
         .nav-link.active {
-            background: rgba(255, 87, 20, 0.24);
+            background: color-mix(in srgb, var(--site-accent) 24%, transparent);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 87, 20, 0.45);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
         }
 
         /* Powered-by */
         .badge-powered {
-            background: rgba(9, 9, 11, 0.84);
+            background: color-mix(in srgb, var(--site-surface) 84%, transparent);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 87, 20, 0.25);
-            color: #E4E4E7;
+            border: 1px solid color-mix(in srgb, var(--site-accent) 25%, transparent);
+            color: var(--site-secondary);
         }
 
         /* Animations */
@@ -353,15 +341,15 @@
         /* Close button */
         .btn-close {
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 87, 20, 0.25);
-            color: #A1A1AA;
+            border: 1px solid color-mix(in srgb, var(--site-accent) 25%, transparent);
+            color: var(--site-muted);
             transition: all 0.2s ease;
             cursor: pointer;
             flex-shrink: 0;
         }
 
         .btn-close:hover {
-            background: rgba(255, 87, 20, 0.22);
+            background: color-mix(in srgb, var(--site-accent) 22%, transparent);
             color: #FFFFFF;
         }
 
@@ -371,9 +359,9 @@
             bottom: 28px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: #1A0F0A;
-            border: 1px solid rgba(255, 87, 20, 0.45);
-            color: #F4F4F5;
+            background: var(--site-surface);
+            border: 1px solid color-mix(in srgb, var(--site-accent) 45%, transparent);
+            color: var(--site-text);
             padding: 12px 24px;
             border-radius: 99px;
             font-size: 13px;
@@ -382,7 +370,7 @@
             opacity: 0;
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             white-space: nowrap;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 87, 20, 0.16);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--site-accent) 16%, transparent);
         }
 
         #toast.show {
@@ -391,7 +379,7 @@
         }
 
         #toast.error {
-            border-color: rgba(226, 40, 20, 0.4);
+            border-color: color-mix(in srgb, var(--site-error) 40%, transparent);
             background: #1A0E0E;
         }
 
@@ -437,8 +425,8 @@
                 <!-- Logo -->
                 <div class="flex items-center gap-2.5 flex-shrink-0">
                     <div
-                        class="w-8 h-8 rounded-full bg-[#FF5714] flex items-center justify-center shadow-lg shadow-orange-500/30 flex-shrink-0">
-                        <div class="w-3 h-3 rounded-full bg-[#000000] opacity-40"></div>
+                        class="w-8 h-8 rounded-full bg-[var(--site-accent)] flex items-center justify-center shadow-lg shadow-[color:var(--site-accent-deep)] flex-shrink-0">
+                        <div class="w-3 h-3 rounded-full bg-[var(--site-accent-on)] opacity-40"></div>
                     </div>
                     <span class="text-white font-bold tracking-wide text-sm uppercase">Text To Learn</span>
                 </div>
@@ -456,7 +444,7 @@
                 <!-- Right side: AGENTIC AI-POWERED + FREE badges + close -->
                 <div class="flex items-center gap-2 flex-shrink-0">
                     <span
-                        class="badge-orange hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase">Agentic AI-Powered</span>
+                        class="badge-accent hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase">Agentic AI-Powered</span>
                     <span
                         class="badge-green  hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase">Free</span>
                     <button id="close-btn" class="btn-close w-8 h-8 rounded-full flex items-center justify-center ml-1">
@@ -475,16 +463,16 @@
             <!-- Stat badge -->
             <div class="badge-stat flex items-center gap-3 px-4 py-2.5 rounded-full mb-8 animate-fade-up delay-100">
                 <div
-                    class="w-6 h-6 rounded-full bg-gradient-to-br from-[#FF5714] to-[#C2410C] flex items-center justify-center flex-shrink-0">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="text-white">
+                    class="w-6 h-6 rounded-full bg-gradient-to-br from-[var(--site-accent)] to-[var(--site-accent-deep)] flex items-center justify-center flex-shrink-0">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="text-[color:var(--site-accent-on)]">
                         <path d="M6 2C4.5 2 3 3 2.5 4.5C2 6 3 8 6 10C9 8 10 6 9.5 4.5C9 3 7.5 2 6 2Z"
                             fill="currentColor" opacity="0.9" />
                     </svg>
                 </div>
-                <span class="text-[#F4F4F5] text-sm font-medium">Prompt the text, learn what’s next.</span>
+                <span class="text-[color:var(--site-text)] text-sm font-medium">Prompt the text, learn what’s next.</span>
                 <span class="text-white/30 text-sm">|</span>
                 <a href="https://text-to-learn-agentic.vercel.app/"
-                    class="text-[#FDBA74] text-sm font-semibold hover:text-white transition-colors duration-200">Up
+                    class="text-[color:var(--site-accent)] text-sm font-semibold hover:text-white transition-colors duration-200">Up
                     & Running</a>
             </div>
 
@@ -501,7 +489,7 @@
 
             <!-- Subheading -->
             <p
-                class="text-center max-w-xl mx-auto text-[#F4F4F5] text-base sm:text-lg leading-relaxed mb-8 animate-fade-up delay-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                class="text-center max-w-xl mx-auto text-[color:var(--site-text)] text-base sm:text-lg leading-relaxed mb-8 animate-fade-up delay-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                 An Agentic AI-powered platform that transforms any prompt into structured, multi-module courses with
                 rich media and interactive quizzes.
                 Featuring text-to-speech, seamless PDF exports, and persistent storage, it brings personalized
@@ -516,7 +504,7 @@
 
             <!-- Try suggestion tags -->
             <div class="flex flex-wrap items-center justify-center gap-2 mb-8 animate-fade-up delay-500">
-                <span class="text-[#E4E4E7] text-xs font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Try:</span>
+                <span class="text-[color:var(--site-secondary)] text-xs font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Try:</span>
                 <button class="tag-earth px-3.5 py-1.5 rounded-full text-xs font-medium" data-tag="Viral Hooks">Learning
                     DSA</button>
                 <button class="tag-earth px-3.5 py-1.5 rounded-full text-xs font-medium" data-tag="Content Calendar">1
@@ -531,7 +519,7 @@
             <div class="badge-powered flex items-center gap-2 px-4 py-2 rounded-full mb-4 animate-fade-up delay-600">
                 <span class="text-xs">Built by</span>
                 <div
-                    class="w-4 h-4 rounded-full bg-gradient-to-br from-[#FB923C] to-[#FF5714] flex items-center justify-center">
+                    class="w-4 h-4 rounded-full bg-gradient-to-br from-[var(--site-accent-mid)] to-[var(--site-accent)] flex items-center justify-center">
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
                         <circle cx="4" cy="4" r="3" fill="#000000" />
                     </svg>
@@ -545,16 +533,16 @@
         <footer class="px-4 sm:px-6 lg:px-8 pb-5 flex-shrink-0 animate-fade-up delay-600">
             <div class="glass-footer max-w-4xl mx-auto rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-7 h-7 rounded-full bg-[#FF5714] flex items-center justify-center flex-shrink-0">
-                        <div class="w-2.5 h-2.5 rounded-full bg-[#000000] opacity-40"></div>
+                    <div class="w-7 h-7 rounded-full bg-[var(--site-accent)] flex items-center justify-center flex-shrink-0">
+                        <div class="w-2.5 h-2.5 rounded-full bg-[var(--site-accent-on)] opacity-40"></div>
                     </div>
                     <div>
                         <span class="text-white font-bold text-sm tracking-wide uppercase block">TEXT TO LEARN</span>
-                        <span class="text-[#D4D4D8] text-xs">Stop guessing where to study. Make your own course and get
+                        <span class="text-[color:var(--site-secondary)] text-xs">Stop guessing where to study. Make your own course and get
                             started.</span>
                     </div>
                 </div>
-                <span class="text-[#D4D4D8] text-xs font-medium tracking-wider uppercase hidden sm:block">Copyright 2026
+                <span class="text-[color:var(--site-secondary)] text-xs font-medium tracking-wider uppercase hidden sm:block">Copyright 2026
                     Text To Learn</span>
             </div>
         </footer>
@@ -610,11 +598,12 @@
     <script type="module">
         import { mountMicroSlats } from './micro-slats.js';
 
+        const palette = getComputedStyle(document.documentElement);
         mountMicroSlats(document.getElementById('micro-slats'), {
             preset: 'swell',
-            color: '#FF5714',
-            glintColor: '#ffffff',
-            backgroundColor: '#000000',
+            color: palette.getPropertyValue('--site-accent-deep').trim(),
+            glintColor: palette.getPropertyValue('--site-text').trim(),
+            backgroundColor: palette.getPropertyValue('--site-background').trim(),
             slatWidth: 10,
             slatHeight: 25,
             gap: 3,

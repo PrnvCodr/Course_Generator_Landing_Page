@@ -6,7 +6,7 @@
   min-inline-size: 0;
   block-size: clamp(3.4rem, 7vw, 5rem);
   margin-inline: auto;
-  color: #fff4ea;
+  color: var(--site-text);
 }
 
 .tech-wordmark__mount {
@@ -31,18 +31,18 @@
 }
 
 .launch-slider .slide-commit__track {
-  box-shadow: inset 0 0 0 1px #7b4027, 0 8px 26px #ff57142d;
+  box-shadow: inset 0 0 0 1px var(--site-accent-deep), 0 8px 26px color-mix(in srgb, var(--site-accent) 18%, transparent);
 }
 
 .launch-slider .slide-commit__text--plain {
   transform: translateX(15px);
-  color: #ffe3d1;
+  color: var(--site-text);
   font-weight: 700;
 }
 
 .launch-slider:has(:focus-visible) .slide-commit__track,
 .launch-fallback:focus-visible {
-  outline: 2px solid #ffd1ad;
+  outline: 2px solid var(--site-accent);
   outline-offset: 4px;
 }
 
@@ -52,7 +52,7 @@
   min-block-size: 58px;
   padding-inline: 1.6rem;
   border-radius: 29px;
-  background: #ff8a48;
-  color: #241108;
+  background: var(--site-accent);
+  color: var(--site-accent-on);
   font-weight: 700;
 }
